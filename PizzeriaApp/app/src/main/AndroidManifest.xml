@@ -2,6 +2,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <permission
+        android:name="com.example.pizzeriaapp.permission.LEER_PEDIDOS"
+        android:protectionLevel="signature" />
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -11,6 +19,25 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.PizzeriaApp">
+        <service
+            android:name=".EntregaService"
+            android:exported="false"
+            android:foregroundServiceType="shortService" />
+
+        <provider
+            android:name=".PedidosProvider"
+            android:authorities="com.example.pizzeriaapp.pedidos"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:readPermission="com.example.pizzeriaapp.permission.LEER_PEDIDOS" />
+        <activity
+            android:name=".NuevoPedidoActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".SeguimientoActivity"
+            android:exported="false" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -21,6 +48,14 @@
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="pizzeriaapp"
+                    android:host="pedido" />
             </intent-filter>
         </activity>
     </application>
